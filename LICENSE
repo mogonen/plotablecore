@@ -1,0 +1,19 @@
+import type { Action, Chapter, OrderedAction } from "../types.js";
+
+export function buildOrderedActions(chapters: Chapter[], actions: Action[]): OrderedAction[] {
+  const chapterOrder = [...chapters].sort((a, b) => a.orderIndex - b.orderIndex);
+  const chapterRank = new Map(chapterOrder.map((chapter, index) => [chapter.id, index] as const));
+
+  return [...actions]
+    .sort((a, b) => {
+      const aRank = chapterRank.get(a.chapterId) ?? Number.MAX_SAFE_INTEGER;
+      const bRank = chapterRank.get(b.chapterId) ?? Number.MAX_SAFE_INTEGER;
+      if (aRank !== bRank) return aRank - bRank;
+      return a.orderIndex - b.orderIndex;
+    })
+    .map((action, globalOrder) => ({
+      ...action,
+      globalOrder,
+      chapterOrder: action.orderIndex,
+    }));
+}

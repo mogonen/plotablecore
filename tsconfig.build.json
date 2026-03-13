@@ -1,0 +1,76 @@
+import type { PlotDataset } from "../src/types.js";
+
+export function createFixtureDataset(): PlotDataset {
+  return {
+    plot: { id: "plot-1", title: "The Lost Map" },
+    chapters: [
+      { id: "ch-1", plotId: "plot-1", title: "Arrival", orderIndex: 1 },
+      { id: "ch-2", plotId: "plot-1", title: "Conflict", orderIndex: 2 },
+    ],
+    actions: [
+      {
+        id: "a1",
+        plotId: "plot-1",
+        chapterId: "ch-1",
+        description: "Mara discovers the map",
+        orderIndex: 1,
+        tags: ["reveal", "mystery"],
+      },
+      {
+        id: "a2",
+        plotId: "plot-1",
+        chapterId: "ch-1",
+        description: "Victor steals the map",
+        orderIndex: 2,
+        tags: ["conflict", "betrayal"],
+      },
+      {
+        id: "a3",
+        plotId: "plot-1",
+        chapterId: "ch-2",
+        description: "Mara pursues Victor",
+        orderIndex: 1,
+        tags: ["decision", "conflict"],
+      },
+      {
+        id: "a4",
+        plotId: "plot-1",
+        chapterId: "ch-2",
+        description: "Tomas reveals the temple location",
+        orderIndex: 2,
+        tags: ["reveal"],
+      },
+    ],
+    assets: [
+      { id: "c1", plotId: "plot-1", type: "character", name: "Mara" },
+      { id: "c2", plotId: "plot-1", type: "character", name: "Victor" },
+      { id: "c3", plotId: "plot-1", type: "character", name: "Tomas" },
+      { id: "p1", plotId: "plot-1", type: "prop", name: "Ancient Map" },
+    ],
+    mentions: [
+      { id: "m1", actionId: "a1", assetId: "c1", mentionType: "present" },
+      { id: "m2", actionId: "a1", assetId: "p1", mentionType: "introduced" },
+      { id: "m3", actionId: "a2", assetId: "c2", mentionType: "present" },
+      { id: "m4", actionId: "a2", assetId: "c1", mentionType: "present" },
+      { id: "m5", actionId: "a2", assetId: "p1", mentionType: "used" },
+      { id: "m6", actionId: "a3", assetId: "c1", mentionType: "present" },
+      { id: "m7", actionId: "a3", assetId: "c2", mentionType: "present" },
+      { id: "m8", actionId: "a4", assetId: "c3", mentionType: "present" },
+    ],
+    relations: [
+      { id: "r1", fromActionId: "a1", toActionId: "a2", relationType: "causes" },
+      { id: "r2", fromActionId: "a2", toActionId: "a3", relationType: "causes" },
+      { id: "r3", fromActionId: "a3", toActionId: "a4", relationType: "reveals" },
+    ],
+    threads: [{ id: "t1", plotId: "plot-1", name: "Lost Map" }],
+    threadActions: [
+      { id: "ta1", threadId: "t1", actionId: "a1" },
+      { id: "ta2", threadId: "t1", actionId: "a2" },
+      { id: "ta3", threadId: "t1", actionId: "a3" },
+    ],
+    characterStates: [
+      { id: "s1", assetId: "c1", actionId: "a1", belief: "I must act alone", emotion: "curious" },
+      { id: "s2", assetId: "c1", actionId: "a3", belief: "I may need help", emotion: "desperate" },
+    ],
+  };
+}

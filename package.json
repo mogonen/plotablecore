@@ -1,0 +1,8 @@
+export function normalizeText(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+export function includesAny(text: string, values: string[]): boolean {
+  const normalized = normalizeText(text);
+  return values.some((v) => normalized.includes(normalizeText(v)));
+}

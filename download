@@ -1,0 +1,5 @@
+import type { PlotDataset } from "../types.js";
+
+export interface PlotDataAdapter {
+  loadPlot(plotId: string): Promise<PlotDataset>;
+}

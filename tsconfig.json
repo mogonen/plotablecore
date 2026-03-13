@@ -1,0 +1,11 @@
+import { describe, expect, it } from "vitest";
+import { createCore } from "../src/index.js";
+import { createFixtureDataset } from "./fixtures.js";
+
+describe("diagnostics", () => {
+  it("returns unresolved-thread diagnostics when no resolve relation exists", () => {
+    const core = createCore(createFixtureDataset(), { protagonistId: "c1" });
+    const diagnostics = core.runDiagnostics();
+    expect(diagnostics.some((d) => d.code === "unresolved-thread")).toBe(true);
+  });
+});
